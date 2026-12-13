@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vlasystudio Tábor</title>
+<meta name="description" content="Web kadeřnického studia Vlasystudio v Táboře je momentálně ve vývoji.">
+<meta name="theme-color" content="#f6f1ef">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&amp;display=swap">
+<style>
+:root{ --bg: #f6f1ef; --ink: #1c1416; --accent: #d6395e; --accent-1: #e8611f; --accent-2: #9c2483; --ease-out: cubic-bezier(.22, 1, .36, 1); color-scheme: light; }
+*, *::before, *::after{ box-sizing: border-box; }
+body{ margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--ink); overflow: hidden; }
+.bg-scene{ position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.bg-blob{ position: absolute; border-radius: 50%; filter: blur(40px); opacity: .5; will-change: transform; animation: drift 26s ease-in-out infinite alternate; }
+.bg-blob-1{ width: clamp(380px, 48vw, 780px); aspect-ratio: 1; top: -14vw; left: -12vw; background: radial-gradient(circle at 45% 45%, var(--accent-1), transparent 66%); }
+.bg-blob-2{ width: clamp(340px, 42vw, 700px); aspect-ratio: 1; top: 18vh; right: -14vw; background: radial-gradient(circle, var(--accent-2), transparent 66%); animation-duration: 32s; animation-delay: -8s; }
+.bg-blob-3{ width: clamp(320px, 38vw, 640px); aspect-ratio: 1; bottom: -16vw; left: 20vw; background: radial-gradient(circle, var(--accent), transparent 66%); animation-duration: 29s; animation-delay: -14s; }
+@keyframes drift{
+  0%{ transform: translate3d(0, 0, 0) scale(1); }
+  50%{ transform: translate3d(5vw, 3vw, 0) scale(1.12); }
+  100%{ transform: translate3d(-3vw, 6vw, 0) scale(.94); }
+}
+main{ display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; animation: rise 1s var(--ease-out) both; }
+@keyframes rise{
+  from{ opacity: 0; transform: translateY(18px); }
+}
+.cut{ position: relative; width: 280px; height: 120px; }
+.track{ position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.dash{ fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 3 6; opacity: .55; }
+.ahead{ fill: none; stroke: #fff; stroke-width: 12; stroke-dasharray: 100 100; animation: ahead 5.0s infinite; }
+.edge{ --e: -1.7px; --e2: -10px; fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; animation: edge 5.0s infinite; }
+.edge-b{ --e: 1.7px; --e2: 10px; }
+.runner{ position: absolute; left: 0; top: 0; width: 36px; height: 36px; offset-path: path("M14 66 C 64 14, 104 14, 140 55 S 216 106, 266 50"); offset-rotate: auto; opacity: 0; animation: run 5.0s infinite; }
+.scissors{ display: block; width: 100%; height: 100%; color: var(--accent); overflow: visible; }
+.blade{ transform-box: view-box; transform-origin: 11px 12px; animation: blade-a 5.0s infinite; }
+.blade-b{ animation-name: blade-b; }
+.bit{ position: absolute; left: 0; top: 0; width: 10px; height: 10px; offset-path: path("M14 66 C 64 14, 104 14, 140 55 S 216 106, 266 50"); offset-rotate: 0deg; opacity: 0; animation: bit 5.0s infinite; }
+.bit svg{ display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; }
+@keyframes run{
+  0%{ offset-distance: 0%; transform: scale(0) rotate(-140deg); opacity: 0; }
+  7%{ offset-distance: 0%; transform: scale(0) rotate(-140deg); opacity: 0; animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+  15%{ offset-distance: 0%; transform: scale(1) rotate(0deg); opacity: 1; }
+  16%{ offset-distance: 0%; transform: scale(1) rotate(0deg); opacity: 1; animation-timing-function: cubic-bezier(0.3, 0.12, 0.7, 0.88); }
+  80%{ offset-distance: 100%; transform: scale(1) rotate(0deg); opacity: 1; animation-timing-function: cubic-bezier(.55, 0, .9, .4); }
+  90%{ offset-distance: 100%; transform: scale(0) rotate(220deg); opacity: 0; }
+  100%{ offset-distance: 100%; transform: scale(0) rotate(220deg); opacity: 0; }
+}
+@keyframes blade-a{
+  0%{ transform: rotate(0deg); }
+  8%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  15%{ transform: rotate(-24deg); }
+  16%{ transform: rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  19.2%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  22.4%{ transform: rotate(-24deg); }
+  22.4%{ transform: rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  25.6%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  28.8%{ transform: rotate(-24deg); }
+  28.8%{ transform: rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  32%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  35.2%{ transform: rotate(-24deg); }
+  35.2%{ transform: rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  38.4%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  41.6%{ transform: rotate(-24deg); }
+  41.6%{ transform: rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  44.8%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  48%{ transform: rotate(-24deg); }
+  48%{ transform: rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  51.2%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  54.4%{ transform: rotate(-24deg); }
+  54.4%{ transform: rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  57.6%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  60.8%{ transform: rotate(-24deg); }
+  60.8%{ transform: rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  64%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  67.2%{ transform: rotate(-24deg); }
+  67.2%{ transform: rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  70.4%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  73.6%{ transform: rotate(-24deg); }
+  73.6%{ transform: rotate(-24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  76.8%{ transform: rotate(0deg); }
+  100%{ transform: rotate(0deg); }
+}
+@keyframes blade-b{
+  0%{ transform: rotate(0deg); }
+  8%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  15%{ transform: rotate(24deg); }
+  16%{ transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  19.2%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  22.4%{ transform: rotate(24deg); }
+  22.4%{ transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  25.6%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  28.8%{ transform: rotate(24deg); }
+  28.8%{ transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  32%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  35.2%{ transform: rotate(24deg); }
+  35.2%{ transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  38.4%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  41.6%{ transform: rotate(24deg); }
+  41.6%{ transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  44.8%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  48%{ transform: rotate(24deg); }
+  48%{ transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  51.2%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  54.4%{ transform: rotate(24deg); }
+  54.4%{ transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  57.6%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  60.8%{ transform: rotate(24deg); }
+  60.8%{ transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  64%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  67.2%{ transform: rotate(24deg); }
+  67.2%{ transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  70.4%{ transform: rotate(0deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  73.6%{ transform: rotate(24deg); }
+  73.6%{ transform: rotate(24deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  76.8%{ transform: rotate(0deg); }
+  100%{ transform: rotate(0deg); }
+}
+@keyframes ahead{
+  0%{ stroke-dashoffset: 100; animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  13%{ stroke-dashoffset: 0; }
+  16%{ stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.3, 0.12, 0.7, 0.88); }
+  80%{ stroke-dashoffset: -100; }
+  100%{ stroke-dashoffset: -100; }
+}
+@keyframes edge{
+  0%{ stroke-dashoffset: 100; opacity: 0.85; transform: translateY(var(--e)); }
+  16%{ stroke-dashoffset: 100; opacity: 0.85; transform: translateY(var(--e)); animation-timing-function: cubic-bezier(0.3, 0.12, 0.7, 0.88); }
+  80%{ stroke-dashoffset: 0; opacity: 0.85; transform: translateY(var(--e)); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  97%{ stroke-dashoffset: 0; opacity: 0; transform: translateY(var(--e2)); }
+  100%{ stroke-dashoffset: 0; opacity: 0; transform: translateY(var(--e2)); }
+}
+@keyframes bit{
+  0%{ opacity: 0; transform: translate(0, 0) rotate(0deg); animation-timing-function: ease-out; }
+  1.5%{ opacity: .95; transform: translate(calc(var(--dx) * .2), -3px) rotate(calc(var(--r) * .15)); animation-timing-function: cubic-bezier(.45, 0, 1, 1); }
+  17%{ opacity: 0; transform: translate(var(--dx), 30px) rotate(var(--r)); }
+  100%{ opacity: 0; transform: translate(var(--dx), 30px) rotate(var(--r)); }
+}
+@supports not (offset-path: path("M0 0")){
+  .runner{ left: 50%; top: 50%; margin: -18px 0 0 -18px; }
+  .bit{ display: none; }
+}
+p{ margin: 0; font: 600 clamp(1.25rem, 3.4vw, 1.6rem)/1.3 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; letter-spacing: .01em; color: #5a4a4f; }
+.sr-only{ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation: none !important; }
+  .runner{ offset-distance: 50%; opacity: 1; }
+  .edge, .bit{ display: none; }
+  .blade-a{ transform: rotate(-24deg); }
+  .blade-b{ transform: rotate(24deg); }
+}
+</style>
+</head>
+<body>
+<div class="bg-scene" aria-hidden="true">
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+  <div class="bg-blob bg-blob-3"></div>
+</div>
+<main>
+  <div class="cut" aria-hidden="true">
+    <svg class="track" viewBox="0 0 280 120">
+      <defs><mask id="ahead" maskUnits="userSpaceOnUse" x="-20" y="-20" width="320" height="160"><path class="ahead" d="M14 66 C 64 14, 104 14, 140 55 S 216 106, 266 50" pathLength="100"/></mask></defs>
+      <path class="dash" d="M14 66 C 64 14, 104 14, 140 55 S 216 106, 266 50" mask="url(#ahead)"/>
+      <path class="edge edge-a" d="M14 66 C 64 14, 104 14, 140 55 S 216 106, 266 50" pathLength="100"/>
+      <path class="edge edge-b" d="M14 66 C 64 14, 104 14, 140 55 S 216 106, 266 50" pathLength="100"/>
+    </svg>
+    <span class="bit" style="offset-distance:2.5%;animation-delay:0.960s;--dx:4px;--r:256deg"><svg viewBox="0 0 10 10"><path d="M2 3 q3 1 6 4"/></svg></span>
+    <span class="bit" style="offset-distance:10.1%;animation-delay:1.280s;--dx:-9px;--r:-183deg"><svg viewBox="0 0 10 10"><path d="M2 3 q3 1 6 4"/></svg></span>
+    <span class="bit" style="offset-distance:20.0%;animation-delay:1.600s;--dx:-3px;--r:-201deg"><svg viewBox="0 0 10 10"><path d="M1 5 q4 -2 8 1"/></svg></span>
+    <span class="bit" style="offset-distance:31.4%;animation-delay:1.920s;--dx:-4px;--r:-231deg"><svg viewBox="0 0 10 10"><path d="M1 5 q4 -2 8 1"/></svg></span>
+    <span class="bit" style="offset-distance:43.7%;animation-delay:2.240s;--dx:-9px;--r:-147deg"><svg viewBox="0 0 10 10"><path d="M2 3 q3 1 6 4"/></svg></span>
+    <span class="bit" style="offset-distance:56.3%;animation-delay:2.560s;--dx:3px;--r:-101deg"><svg viewBox="0 0 10 10"><path d="M2 7 q2 -4 6 -5"/></svg></span>
+    <span class="bit" style="offset-distance:68.6%;animation-delay:2.880s;--dx:6px;--r:-228deg"><svg viewBox="0 0 10 10"><path d="M2 3 q3 1 6 4"/></svg></span>
+    <span class="bit" style="offset-distance:80.0%;animation-delay:3.200s;--dx:7px;--r:-116deg"><svg viewBox="0 0 10 10"><path d="M2 7 q2 -4 6 -5"/></svg></span>
+    <span class="bit" style="offset-distance:89.9%;animation-delay:3.520s;--dx:3px;--r:-234deg"><svg viewBox="0 0 10 10"><path d="M2 3 q3 1 6 4"/></svg></span>
+    <span class="bit" style="offset-distance:97.5%;animation-delay:3.840s;--dx:-6px;--r:170deg"><svg viewBox="0 0 10 10"><path d="M1 5 q4 -2 8 1"/></svg></span>
+    <span class="runner"><svg class="scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <g class="blade blade-b"><path d="M11 12 22 12.9"/><path d="M11 12 7.2 9.6"/><circle cx="4.8" cy="8.1" r="2.8"/></g>
+      <g class="blade blade-a"><path d="M11 12 22 11.1"/><path d="M11 12 7.2 14.4"/><circle cx="4.8" cy="15.9" r="2.8"/></g>
+      <circle cx="11" cy="12" r=".9" fill="currentColor" stroke="none"/>
+    </svg></span>
+  </div>
+  <h1 class="sr-only">Vlasystudio Tábor</h1>
+  <p>Web je momentálně ve vývoji</p>
+</main>
+</body>
+</html>
